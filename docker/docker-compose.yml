@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  api:
+   build: ..
+   container_name: reinforcelab_api
+   ports:
+    - "8000:8000"
+   environment:
+    - WANDB_MODE=offline
+  training:
+   build: ..
+   container_name: reinforcelab_training
+   command: ["python", "-m", "src.training.train_rl", "--config", "/app/configs/ppo.yaml"]
+   volumes:
+     - ./:/app

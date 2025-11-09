@@ -1,0 +1,8 @@
+dataset: cnn_dailymail
+task: summarization
+model: facebook/bart-base
+epochs: 1
+batch_size: 8
+logging:
+  wandb: true
+  project: reinforcelab-llm
